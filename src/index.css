@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0D0B09;
+  --color-surface: #171411;
+  --color-cream: #EBDCC0;
+  --color-ivory: #F4F0EA;
+  --color-muted: #A9A098;
+  --font-heading: "Montserrat", sans-serif;
+  --font-body: "Lato", sans-serif;
+  --font-script: "Great Vibes", cursive;
+  --font-wordmark: "Playfair Display", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0D0B09;
+    color: #F4F0EA;
+    font-family: var(--font-body);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #0D0B09;
+    color: #F4F0EA;
+    font-family: var(--font-body);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    text-wrap: balance;
+  }
+
+  /* Ensure every interactive element shows pointer cursor and disabled shows not-allowed */
+  a,
+  button,
+  select,
+  summary,
+  [role="button"],
+  [role="option"],
+  [role="checkbox"],
+  label:has(input[type="checkbox"]),
+  label:has(input[type="radio"]),
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="range"],
+  input[type="date"],
+  input[type="time"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  textarea:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #EBDCC0;
+    outline-offset: 2px;
+  }
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-wordmark {
+  font-family: var(--font-wordmark);
+}
+
+/* Underlined link with small arrow matching the reference */
+.editorial-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: #F4F0EA;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid rgba(244, 240, 234, 0.7);
+  transition: color 180ms ease-out, border-color 180ms ease-out;
+  white-space: nowrap;
+}
+
+.editorial-link:hover {
+  color: #EBDCC0;
+  border-bottom-color: #EBDCC0;
+}
+
+.editorial-link svg {
+  transition: transform 180ms ease-out;
+}
+
+.editorial-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* Hide scrollbars cleanly where custom arrow/swipe scrolling is used */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Simple entrance animation: fade in + move up 16px, 500ms, ease-out, once */
+.reveal-item {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 500ms ease-out, transform 500ms ease-out;
+}
+
+.reveal-ready .reveal-item:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Ensure content remains visible when reduced motion is preferred */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-ready .reveal-item:not(.is-visible),
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .editorial-link svg,
+  .editorial-link {
+    transition: none !important;
+  }
+}
+
+/* Safe area helper for floating contact button */
+.floating-safe-pos {
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+}

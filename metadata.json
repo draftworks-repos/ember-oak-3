@@ -1,0 +1,6 @@
+{
+  "name": "Ember & Oak",
+  "description": "Ember & Oak — wood-fired dining, bold flavors, signature dishes, kitchen recipes, and warm hospitality.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
